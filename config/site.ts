@@ -13,8 +13,8 @@ export const siteConfig = {
   locale: "es-CL",
   country: "Chile",
 
-  /** Cambiar por el dominio real al desplegar en Vercel (ej: https://bancodelentes.cl). */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Dirección pública. Si cambias de dominio, define NEXT_PUBLIC_SITE_URL en Vercel. */
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://banco-de-lentes.vercel.app",
 
   contact: {
     /** Número oficial en formato internacional, sin "+" ni espacios. */

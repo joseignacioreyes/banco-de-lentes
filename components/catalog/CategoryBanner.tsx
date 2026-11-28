@@ -33,7 +33,7 @@ export function CategoryBanner({ category }: { category: CategoryConfig }) {
       className="relative w-full overflow-hidden"
       style={{ backgroundImage: `linear-gradient(to right, ${from}, ${to})` }}
     >
-      <h2 id={`cat-${category.id}`} className="m-0">
+      <h3 id={`cat-${category.id}`} className="m-0">
         <svg
           viewBox="0 0 900 300"
           role="img"
@@ -58,7 +58,7 @@ export function CategoryBanner({ category }: { category: CategoryConfig }) {
             {category.titulo}
           </text>
         </svg>
-      </h2>
+      </h3>
     </div>
   );
 }

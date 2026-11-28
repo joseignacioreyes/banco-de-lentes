@@ -23,13 +23,40 @@ const barlowCondensed = Barlow_Condensed({
   display: "swap",
 });
 
+const title = `${siteConfig.name} · ${siteConfig.tagline}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} · ${siteConfig.tagline}`,
+    default: title,
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
+  keywords: [
+    "donar lentes",
+    "donar marcos ópticos",
+    "lentes gratis",
+    "marcos de lentes gratis",
+    "banco de lentes",
+    "ayuda social Chile",
+    "lentes para personas de bajos recursos",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_CL",
+    url: siteConfig.url,
+    siteName: siteConfig.name,
+    title,
+    description: siteConfig.description,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title,
+    description: siteConfig.description,
+  },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {

@@ -36,10 +36,8 @@ export function Impact() {
             className="relative rounded-2xl border border-line bg-surface p-6 shadow-card transition-shadow duration-300 hover:shadow-card-hover"
           >
             <span className="absolute top-0 left-6 h-1 w-12 rounded-b bg-emerald-brand-600" aria-hidden />
-            <div className="flex items-center justify-between gap-3">
-              <dt className="text-sm font-semibold tracking-wide text-ink-soft uppercase">{label}</dt>
-              <Icon aria-hidden className="size-6 shrink-0 text-navy-600" />
-            </div>
+            <Icon aria-hidden className="absolute top-6 right-6 size-6 text-navy-600" />
+            <dt className="pr-10 text-sm font-semibold tracking-wide text-ink-soft uppercase">{label}</dt>
             <dd className="mt-3">
               <span className="font-display text-5xl font-bold text-navy-900 tabular-nums">{value}</span>
               <span className="mt-1 block text-base text-ink-soft">{hint}</span>

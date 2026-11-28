@@ -135,7 +135,7 @@ export function RequestModal({ glass, onClose }: RequestModalProps) {
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => setTimeout(close, 0)}
-            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#128C7E] px-5 font-semibold text-white hover:bg-[#0f766b]"
+            className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#0f766b] px-5 font-semibold text-white hover:bg-[#0b5f58]"
           >
             <MessageCircle aria-hidden className="size-5" /> Continuar a WhatsApp
           </a>

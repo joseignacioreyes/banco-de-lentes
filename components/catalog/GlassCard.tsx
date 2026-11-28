@@ -27,7 +27,7 @@ export function GlassCard({ glass, onRequest }: GlassCardProps) {
           alt={`Marco ${glass.codigo}, color ${glass.color.nombre}`}
           fill
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw"
-          unoptimized={glass.imagen.endsWith(".svg")}
+          unoptimized={/\.svg$|^blob:|^data:/.test(glass.imagen)}
           className="object-contain"
         />
       </div>

@@ -5,10 +5,10 @@ import { cn } from "@/utils/cn";
 type Variant = "primary" | "secondary" | "outline" | "whatsapp";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-emerald-brand-700 text-white hover:bg-emerald-brand-600",
+  primary: "bg-emerald-brand-700 text-white hover:bg-emerald-brand-800",
   secondary: "bg-navy-900 text-white hover:bg-navy-800",
   outline: "border-2 border-navy-900 bg-transparent text-navy-900 hover:bg-navy-50",
-  whatsapp: "bg-[#128C7E] text-white hover:bg-[#0f766b]",
+  whatsapp: "bg-[#0f766b] text-white hover:bg-[#0b5f58]",
 };
 
 interface ButtonLinkProps extends ComponentProps<typeof Link> {

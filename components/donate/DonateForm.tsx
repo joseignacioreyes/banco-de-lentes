@@ -121,7 +121,7 @@ export function DonateForm() {
           href={sentUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#128C7E] px-5 font-semibold text-white hover:bg-[#0f766b]"
+          className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-lg bg-[#0f766b] px-5 font-semibold text-white hover:bg-[#0b5f58]"
         >
           <MessageCircle aria-hidden className="size-5" /> ¿No se abrió? Toca aquí
         </a>
@@ -224,7 +224,7 @@ export function DonateForm() {
 
       <button
         type="submit"
-        className="mt-7 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#128C7E] px-6 text-lg font-semibold text-white shadow-sm transition-colors hover:bg-[#0f766b]"
+        className="mt-7 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-lg bg-[#0f766b] px-6 text-lg font-semibold text-white shadow-sm transition-colors hover:bg-[#0b5f58]"
       >
         <MessageCircle aria-hidden className="size-6" /> Coordinar por WhatsApp
       </button>
