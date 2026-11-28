@@ -1,29 +1,113 @@
-:root{--bg:#faf8f5;--ink:#1c1b19;--muted:#6b665e;--accent:#1f3a5f;--card:#fff;--line:#e8e3da}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
-a{color:inherit}
-.nav{display:flex;justify-content:space-between;align-items:center;padding:18px 6vw;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(250,248,245,.92);backdrop-filter:blur(8px);z-index:10}
-.logo{font-weight:700;letter-spacing:.02em}
-.nav nav{display:flex;gap:22px;font-size:.95rem}
-.nav nav a{text-decoration:none;color:var(--muted)}
-.nav nav a:hover{color:var(--ink)}
-.hero{padding:12vh 6vw 10vh;max-width:900px}
-.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.8rem;color:var(--accent);font-weight:600;margin:0 0 12px}
-h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:0 0 18px}
-.lead{font-size:1.15rem;color:var(--muted);max-width:620px;margin:0 0 28px}
-.cta{display:flex;gap:12px;flex-wrap:wrap}
-.btn{display:inline-block;padding:13px 22px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.section{padding:9vh 6vw}
-.section.alt{background:#f1ede6}
-.section.center{text-align:center}
-.section.center .btn{margin-top:10px}
-h2{font-size:clamp(1.6rem,3.5vw,2.3rem);margin:0 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
-.card h3{margin:6px 0 8px}
-.card p{margin:0;color:var(--muted)}
-.num{font-size:.85rem;font-weight:700;color:var(--accent)}
-.footer{padding:28px 6vw;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-@media(max-width:560px){.nav nav{display:none}}
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Sistema de diseño "Banco de Lentes"                                */
+/*  Paleta: azul marino institucional + esmeralda de acción.           */
+/*  Todos los pares texto/fondo cumplen contraste WCAG AA (≥ 4.5:1).   */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Marca: azul marino */
+  --color-navy-950: #0a1c2e;
+  --color-navy-900: #0f2942; /* color principal */
+  --color-navy-800: #17385a;
+  --color-navy-700: #234a72;
+  --color-navy-600: #34608c;
+  --color-navy-100: #dbe6f1;
+  --color-navy-50: #eef3f8;
+
+  /* Acción: esmeralda (700 sobre blanco = 5.5:1) */
+  --color-emerald-brand-700: #047857;
+  --color-emerald-brand-600: #059669;
+  --color-emerald-brand-100: #d1fae5;
+  --color-emerald-brand-50: #ecfdf5;
+
+  /* Superficies y neutros */
+  --color-surface: #ffffff;
+  --color-canvas: #f8fafc;
+  --color-line: #e2e8f0;
+  --color-ink: #0f172a;
+  --color-ink-soft: #475569; /* 7.5:1 sobre blanco */
+
+  /* Estados */
+  --color-warn-bg: #fef3c7;
+  --color-warn-ink: #92400e;
+
+  /* Tipografía */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-source-serif), ui-serif, Georgia, serif;
+
+  /* Sombras suaves, estilo tarjeta bancaria */
+  --shadow-card: 0 1px 2px rgb(15 41 66 / 0.06), 0 4px 16px rgb(15 41 66 / 0.06);
+  --shadow-card-hover: 0 2px 4px rgb(15 41 66 / 0.08), 0 12px 28px rgb(15 41 66 / 0.12);
+}
+
+html {
+  /* Base de 18px: más legible para personas con problemas de visión. */
+  font-size: 112.5%;
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  color: var(--color-navy-900);
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+/* Foco visible y consistente para navegación con teclado */
+:focus-visible {
+  outline: 3px solid var(--color-emerald-brand-600);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--color-emerald-brand-100);
+  color: var(--color-navy-900);
+}
+
+/* Respeta a quienes prefieren menos movimiento */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Animación sutil de entrada */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Bloquea el scroll del fondo mientras hay un modal abierto */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
