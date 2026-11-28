@@ -32,3 +32,23 @@ export function buildRequestMessage({ codigo, tamano, color, nombre, comuna }: R
     `¿Cómo coordinamos la entrega?`
   );
 }
+
+/** Mensaje para consultas generales (botón flotante). */
+export const generalInquiryMessage = "Hola Banco de Lentes 👋, tengo una consulta.";
+
+interface DonationMessageInput {
+  nombre: string;
+  comuna: string;
+  /** Frase ya redactada, ej: "2-3 marcos". */
+  cantidad: string;
+  tipo: string;
+}
+
+/** Mensaje prellenado para coordinar una donación. */
+export function buildDonationMessage({ nombre, comuna, cantidad, tipo }: DonationMessageInput): string {
+  return (
+    `Hola Banco de Lentes 👋, soy ${nombre.trim()} de ${comuna.trim()}. ` +
+    `Quiero donar ${cantidad} de tipo ${tipo}. ` +
+    `¿Dónde o cómo los puedo hacer llegar?`
+  );
+}

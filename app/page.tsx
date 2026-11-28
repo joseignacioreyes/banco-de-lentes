@@ -1,11 +1,10 @@
-import { Gift } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { Hero } from "@/components/sections/Hero";
 import { Impact } from "@/components/sections/Impact";
 import { HowItWorks } from "@/components/sections/HowItWorks";
 import { Catalog } from "@/components/catalog/Catalog";
-import { SectionPlaceholder } from "@/components/sections/SectionPlaceholder";
+import { DonateSection } from "@/components/donate/DonateSection";
 
 export default function Home() {
   return (
@@ -22,7 +21,7 @@ export default function Home() {
         <Impact />
         <HowItWorks />
         <Catalog />
-        <SectionPlaceholder id="donar" title="Donar marcos" phase="Fase 4" icon={Gift} />
+        <DonateSection />
       </main>
       <Footer />
     </>
