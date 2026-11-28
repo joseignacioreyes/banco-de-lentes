@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Barlow_Condensed, Inter, Source_Serif_4 } from "next/font/google";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -12,6 +12,13 @@ const inter = Inter({
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const barlowCondensed = Barlow_Condensed({
+  variable: "--font-condensed",
+  subsets: ["latin"],
+  weight: ["700", "800"],
   display: "swap",
 });
 
@@ -32,7 +39,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="es" className={`${inter.variable} ${sourceSerif.variable}`}>
+    <html lang="es" className={`${inter.variable} ${sourceSerif.variable} ${barlowCondensed.variable}`}>
       <body className="flex min-h-dvh flex-col">{children}</body>
     </html>
   );

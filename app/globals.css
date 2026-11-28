@@ -106,3 +106,8 @@ h3 {
 @utility animate-fade-up {
   animation: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
+
+/* Bloquea el scroll del fondo mientras hay un modal abierto */
+body:has(dialog[open]) {
+  overflow: hidden;
+}

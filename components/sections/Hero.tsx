@@ -1,5 +1,6 @@
 import { BadgeCheck, Eye, Gift } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { glasses } from "@/data/glasses";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { GlassesIllustration } from "@/components/ui/GlassesIllustration";
 
@@ -50,7 +51,7 @@ export function Hero() {
             <div className="absolute inset-x-6 bottom-5 flex items-end justify-between sm:inset-x-8 sm:bottom-6">
               <div>
                 <p className="text-[0.65rem] tracking-widest text-navy-100 uppercase">Código</p>
-                <p className="font-mono text-xl font-semibold tracking-wider">BL-001</p>
+                <p className="font-mono text-lg font-semibold tracking-wider">{glasses[0].codigo}</p>
               </div>
               <div className="text-right">
                 <p className="text-[0.65rem] tracking-widest text-navy-100 uppercase">Costo</p>
